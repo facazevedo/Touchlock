@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">TouchLock</string>
+    <string name="notification_channel_name">Overlay control</string>
+    <string name="notification_title">TouchLock is ready</string>
+    <string name="notification_text">Tap the floating button to lock touch input.</string>
+    <string name="permission_body">Enable overlay permission, then return here to start the floating button.</string>
+</resources>

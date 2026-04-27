@@ -1,0 +1,54 @@
+plugins {
+    id "com.android.application"
+}
+
+def releaseKeystore = System.getenv("FREDWARE_TOUCHLOCK_KEYSTORE")
+def hasReleaseSigning = releaseKeystore != null && !releaseKeystore.isBlank()
+
+android {
+    namespace = "com.fredware.touchlock"
+    compileSdk {
+        version = release(36) {
+            it.minorApiLevel = 1
+        }
+    }
+
+    defaultConfig {
+        applicationId = "com.fredware.touchlock"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("FREDWARE_TOUCHLOCK_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("FREDWARE_TOUCHLOCK_KEY_ALIAS")
+                keyPassword = System.getenv("FREDWARE_TOUCHLOCK_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.release
+            }
+        }
+    }
+}
